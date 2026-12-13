@@ -1,0 +1,237 @@
+table StudentsPerformance
+	lineageTag: 3f0c07d1-c1b1-4b0f-b259-811f7dd612bf
+
+	measure 'Total Students' = COUNTROWS(StudentsPerformance)
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: 06595ee9-504f-42b6-b62b-dd1dfbee53e3
+
+	measure 'Avg Math Score' = AVERAGE(StudentsPerformance[math score])
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: cc883bab-3f4e-48d0-a485-a216581cd0f1
+
+	measure 'Avg Reading Score' = AVERAGE(StudentsPerformance[reading score])
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: a2ebb657-1a04-428d-bfd1-ca2518ee53f9
+
+	measure 'Avg Writing Score' = AVERAGE(StudentsPerformance[writing score])
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: 68131ac5-ca98-43a6-8304-730650c2edc3
+
+	measure 'Avg Overall Score' = AVERAGE(StudentsPerformance[Average Score])
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: 705360a4-1cfe-4320-9c1d-9ec1e9433a54
+
+	measure 'Pass Rate %' = DIVIDE(CALCULATE([Total Students], StudentsPerformance[Passed All Subjects] = "Yes"), [Total Students])
+		formatString: 0.0%
+		displayFolder: 1 Core
+		lineageTag: 92f6f4c2-5d34-48b3-b51d-36d3363ec26c
+
+	measure 'Excellent %' = DIVIDE(CALCULATE([Total Students], StudentsPerformance[Band Order] = 1), [Total Students])
+		formatString: 0.0%
+		displayFolder: 1 Core
+		lineageTag: afe56b61-77de-40d0-b665-c7e145721257
+
+	measure 'Needs Support %' = DIVIDE(CALCULATE([Total Students], StudentsPerformance[Band Order] = 5), [Total Students])
+		formatString: 0.0%
+		displayFolder: 1 Core
+		lineageTag: 69a15eb6-d2c5-461d-abea-4aacddbdf8f6
+
+	measure 'Female Share %' = DIVIDE(CALCULATE([Total Students], StudentsPerformance[gender] = "female"), [Total Students])
+		formatString: 0.0%
+		displayFolder: 2 Population Mix
+		lineageTag: a7c2bce9-af3f-4368-b777-00dfecdcf8d0
+
+	measure 'Test Prep Completion %' = DIVIDE(CALCULATE([Total Students], StudentsPerformance[test preparation course] = "completed"), [Total Students])
+		formatString: 0.0%
+		displayFolder: 2 Population Mix
+		lineageTag: a4b1ea5e-92c2-4259-b5e7-ff6370361dc0
+
+	measure 'Free/Reduced Lunch %' = DIVIDE(CALCULATE([Total Students], StudentsPerformance[lunch] = "free/reduced"), [Total Students])
+		formatString: 0.0%
+		displayFolder: 2 Population Mix
+		lineageTag: 6578ce3c-d393-4e00-b8a2-26d570f410a2
+
+	measure 'Test Prep Uplift (pts)' =
+			CALCULATE([Avg Overall Score], StudentsPerformance[test preparation course] = "completed")
+			- CALCULATE([Avg Overall Score], StudentsPerformance[test preparation course] = "none")
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Score Gaps
+		lineageTag: 0fd83081-709b-4a01-9689-8b99e04f713a
+
+	measure 'Lunch Gap (pts)' =
+			CALCULATE([Avg Overall Score], StudentsPerformance[lunch] = "standard")
+			- CALCULATE([Avg Overall Score], StudentsPerformance[lunch] = "free/reduced")
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Score Gaps
+		lineageTag: a1f41768-bb8a-470f-a3a6-dd94024cd4f3
+
+	measure 'Math Gap Male vs Female (pts)' =
+			CALCULATE([Avg Math Score], StudentsPerformance[gender] = "male")
+			- CALCULATE([Avg Math Score], StudentsPerformance[gender] = "female")
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Score Gaps
+		lineageTag: d2dd6904-541a-4371-bb3b-7de255aafbaa
+
+	measure 'Reading Gap Female vs Male (pts)' =
+			CALCULATE([Avg Reading Score], StudentsPerformance[gender] = "female")
+			- CALCULATE([Avg Reading Score], StudentsPerformance[gender] = "male")
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Score Gaps
+		lineageTag: b545dd64-140b-462d-866a-d1b1c900e520
+
+	measure 'Writing Gap Female vs Male (pts)' =
+			CALCULATE([Avg Writing Score], StudentsPerformance[gender] = "female")
+			- CALCULATE([Avg Writing Score], StudentsPerformance[gender] = "male")
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Score Gaps
+		lineageTag: c36c68f2-b86a-4907-bcee-bb3db575da88
+
+	measure 'Parent Degree Gap (pts)' =
+			CALCULATE([Avg Overall Score], StudentsPerformance[Education Order] >= 4)
+			- CALCULATE([Avg Overall Score], StudentsPerformance[Education Order] <= 3)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Score Gaps
+		lineageTag: f4376991-e6f6-4309-a286-051e1e79df33
+
+	column gender
+		dataType: string
+		lineageTag: 4c423ac4-ed53-4213-b0d2-dac7476906ef
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column race/ethnicity
+		dataType: string
+		lineageTag: 3ed72ee1-1afb-4356-ba6f-fdd8e78f034d
+		summarizeBy: none
+		sourceColumn: race/ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parental level of education'
+		dataType: string
+		lineageTag: 8a995e75-556a-4f23-88f6-58ec1707c28c
+		summarizeBy: none
+		sourceColumn: parental level of education
+		sortByColumn: 'Education Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column lunch
+		dataType: string
+		lineageTag: a81669b4-88a3-40b3-b6a1-e79fae244744
+		summarizeBy: none
+		sourceColumn: lunch
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'test preparation course'
+		dataType: string
+		lineageTag: 5d9215e5-43af-4f54-ba3e-95da68f6f599
+		summarizeBy: none
+		sourceColumn: test preparation course
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'math score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 83d17777-622f-43ad-8793-908265cb5dac
+		summarizeBy: sum
+		sourceColumn: math score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'reading score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 366ba5b6-48c9-4b2e-95ea-3afa29d70158
+		summarizeBy: sum
+		sourceColumn: reading score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'writing score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 87fbb6d8-7cbe-4ffa-b750-1895d394643e
+		summarizeBy: sum
+		sourceColumn: writing score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Score'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2f818c52-7ea9-4a3e-b172-9c8f384ef6c9
+		summarizeBy: none
+		sourceColumn: Average Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Passed All Subjects'
+		dataType: string
+		lineageTag: 098b73e1-9f1a-452d-a9d9-c229bdc5cf26
+		summarizeBy: none
+		sourceColumn: Passed All Subjects
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Performance Band'
+		dataType: string
+		lineageTag: 42d0033e-1a81-46a4-a8ed-ce0c67dc1d78
+		summarizeBy: none
+		sourceColumn: Performance Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Band Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: f040d8e6-848c-4c9f-84ff-4a06e5d82393
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Education Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: b5b4f9d9-a0d9-43f7-9601-1a206903a0b5
+		summarizeBy: none
+		sourceColumn: Education Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StudentsPerformance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "StudentsPerformance.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Trimmed Text" = Table.TransformColumns(#"Promoted Headers",{{"gender", Text.Trim, type text}, {"race/ethnicity", Text.Trim, type text}, {"parental level of education", Text.Trim, type text}, {"lunch", Text.Trim, type text}, {"test preparation course", Text.Trim, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Trimmed Text",{{"gender", type text}, {"race/ethnicity", type text}, {"parental level of education", type text}, {"lunch", type text}, {"test preparation course", type text}, {"math score", Int64.Type}, {"reading score", Int64.Type}, {"writing score", Int64.Type}}),
+				    #"Added Average Score" = Table.AddColumn(#"Changed Type", "Average Score", each Number.Round(([math score] + [reading score] + [writing score]) / 3, 2), type number),
+				    #"Added Passed All Subjects" = Table.AddColumn(#"Added Average Score", "Passed All Subjects", each if [math score] >= 40 and [reading score] >= 40 and [writing score] >= 40 then "Yes" else "No", type text),
+				    #"Added Band Order" = Table.AddColumn(#"Added Passed All Subjects", "Band Order", each if [Average Score] >= 80 then 1 else if [Average Score] >= 70 then 2 else if [Average Score] >= 60 then 3 else if [Average Score] >= 50 then 4 else 5, Int64.Type),
+				    #"Added Performance Band" = Table.AddColumn(#"Added Band Order", "Performance Band", each {"Excellent (80+)", "Good (70-79)", "Average (60-69)", "Below Average (50-59)", "Needs Support (<50)"}{[Band Order] - 1}, type text),
+				    #"Added Education Order" = Table.AddColumn(#"Added Performance Band", "Education Order", each
+				        if [parental level of education] = "some high school" then 1
+				        else if [parental level of education] = "high school" then 2
+				        else if [parental level of education] = "some college" then 3
+				        else if [parental level of education] = "associate's degree" then 4
+				        else if [parental level of education] = "bachelor's degree" then 5
+				        else if [parental level of education] = "master's degree" then 6
+				        else 99, Int64.Type)
+				in
+				    #"Added Education Order"
+
+	annotation PBI_ResultType = Table
+
